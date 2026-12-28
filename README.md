@@ -1,32 +1,46 @@
-# Rust Git Project
+# rust-mini-git
 
-## Initial Description
+A small version of Git that I started in August 2024 to learn Rust.
 
-This is a project that I have taken on to grow my knowledge of Software Development massively.
+**Status:** unfinished, and I'm unlikely to pick it up again. `init` and `add` are written. The other commands are listed in the help but don't do anything yet. I didn't rerun it when I tidied this up in December 2026.
 
-What makes this project impressive, in my opinion, is that I am programming in a new language (**Rust**) on a new IDE (**CLion** with Rust Plugin) with a new build system (**Cargo**), I am using new documentation software (**Markdown** on **Obsidian**), new project management software (**Jira**), and I am creating something that my current understand of is minimal (**Git**).
+## What it does
 
-Through overcoming the challenges of all of these **new tools and technologies**, I aim to be an even more versatile programmer with a greater skill set.
+It's a prompt you type commands into:
 
-## Architecture
+| Command | What happens |
+|---|---|
+| `help` | Lists the commands, including the ones that aren't written |
+| `init` | Makes a `.git` folder in the test folder |
+| `add <file>` | Checks the file exists and isn't already staged, then adds its name and the time to `.git/index` |
 
-So that I can run the project from anywhere, all data is stored locally. That being said, I have set up the layers such that the data storage layer is loosely coupled and easily replaceable with an API or some other data source.
+Not written: `commit`, `branch`, `checkout`, `merge`, `log`, `status`, `diff`.
 
-The architecture that I have chosen has the following layers:
+## How it's built
 
-### Presentation
-Terminal User Interface, communicating with Service and Infrastructure layer.
+Rust, with the `chrono` library for the time. The code is in layers, so one can be swapped without touching the rest:
 
-### Service
-Conducts business logic, communicating with Data Access and Infrastructure layer.
+| Folder in `src` | Job |
+|---|---|
+| `presentation` | Reads the command and prints the result |
+| `service` | Decides what each command should do |
+| `data_access` | Knows how the `.git` folder is laid out |
+| `data_storage` | Reads and writes the actual files |
+| `dto` | Shapes for commits, branches and status, not used yet |
+| `infrastructure` | Meant for shared helpers, still empty |
 
-### Data Access
-Handles data retrieval and manipulation, communicating with Data Storage and Infrastructure layer.
+## How to run it
 
-### Data Storage
-Reads and writes to and from files and directories, communicating only with Infrastructure layer.
+1. Install Rust from [rustup.rs](https://rustup.rs).
+2. In `src/presentation/commands.rs`, change `C:\\Users\\ollie\\Documents\\test` to an empty folder of your own.
+3. Run `cargo run` in this folder.
+4. Type `init`, put a file in the test folder, then type `add` and the file's name.
 
-### Infrastructure
-Conducts small services that all layers may benefit from without an obvious layer to belong to.
+Press Ctrl+C to stop. There's no exit command.
 
-These are all loosely coupled and **designed to be independently replaceable and scalable**, ensuring that changes in one layer do not adversely affect the others and allowing for easier maintenance and evolution of the system.
+## Notes to self
+
+- **Don't point it at a real Git project.** It writes its own format into `.git/index`, which would break the real one.
+- `add` with no file name crashes, because nothing checks for it.
+- The tests are only empty placeholders.
+- If I ever came back to it, `commit` would be next.
