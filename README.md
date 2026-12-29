@@ -2,7 +2,7 @@
 
 A small version of Git that I started in August 2024 to learn Rust.
 
-**Status:** unfinished, and I'm unlikely to pick it up again. `init` and `add` are written. The other commands are listed in the help but don't do anything yet. I didn't rerun it when I tidied this up in December 2026.
+**Status:** unfinished, and I'm unlikely to pick it up again. `init` and `add` work. The other commands are listed in the help but don't do anything yet.
 
 ## What it does
 
